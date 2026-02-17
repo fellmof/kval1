@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h2 style="color: var(--primary-dark);">Мои блоги</h2>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <span id="userInfo">Загрузка...</span>
+                <button id="logoutBtn" class="btn btn-secondary" type="button">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h3 style="color: var(--primary-dark); margin-bottom: 1rem;">Создать блог</h3>
+            <div id="blogAlert" class="alert hidden"></div>
+            <form id="addBlogForm">
+                <div class="form-group">
+                    <input type="text" id="blogTitle" class="form-control" placeholder="Заголовок" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="blogText" class="form-control" rows="3" placeholder="Текст блога" required></textarea>
+                </div>
+                <button type="submit" class="btn">Опубликовать</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <h3 style="color: var(--primary-dark);">Список блогов</h3>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button id="prevPage" class="btn btn-secondary" type="button">Назад</button>
+                    <span id="pageInfo" style="align-self: center; font-weight: 500;">Стр. 1</span>
+                    <button id="nextPage" class="btn btn-secondary" type="button">Вперёд</button>
+                </div>
+            </div>
+            <div id="blogsList"></div>
+        </div>
+
+        <div id="messagesSection" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div>
+                    <h3 id="selectedBlogTitle" style="color: var(--primary-dark);"></h3>
+                    <p id="selectedBlogText" style="color: var(--text-secondary);"></p>
+                </div>
+                <button id="closeMessages" class="btn btn-secondary" type="button">Закрыть</button>
+            </div>
+            <div style="margin-top: 1rem;">
+                <h4>Комментарии</h4>
+                <div id="messagesList" class="mt-1"></div>
+                <form id="addMessageForm" style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                    <input type="text" id="messageText" class="form-control" placeholder="Комментарий..." required style="flex: 1;">
+                    <button type="submit" class="btn">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
